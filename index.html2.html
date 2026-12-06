@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Semester Study Planner</title>
+<link rel="stylesheet" href="style (2).css">
+</head>
+<body>
+<main id="home" class="home">
+  <div class="htop"><span><button class="pill" type="button" data-open="login">Log in</button><button class="pill dark" type="button" data-open="signup">Sign up</button></span></div>
+  <i class="orb r1" aria-hidden="true"></i><i class="orb r2" aria-hidden="true"></i><i class="orb r3" aria-hidden="true"></i>
+  <div class="home-copy">
+    <h1 class="big">STUDY<br>PLANNER</h1>
+    <p class="home-blurb">turning messy deadlines into a clear, calm, and doable week.</p>
+    <div class="cta">
+      <button class="pill dark" type="button" data-open="signup">Create your planner</button>
+    </div>
+  </div>
+</main>
+
+<main id="auth" class="auth" hidden>
+  <div class="acard">
+    <button class="back" type="button" data-home>← Back to home</button>
+    <div class="seg" role="tablist" aria-label="Account">
+      <button type="button" role="tab" data-a="signup" aria-selected="true">Sign up</button>
+      <button type="button" role="tab" data-a="login" aria-selected="false">Log in</button>
+    </div>
+    <form id="authform">
+      <div id="nameRow"><label for="namef">Full name</label><input id="namef" placeholder="Your full name" autocomplete="name" maxlength="40" required></div>
+      <label for="emailf">Email address</label><input id="emailf" type="email" placeholder="you@university.edu" autocomplete="email" required>
+      <label for="passf">Password <small>Min. 6 characters</small></label><input id="passf" type="password" placeholder="••••••" autocomplete="current-password" minlength="6" required>
+      <p class="err" id="aerr" role="alert"></p>
+      <button class="gbtn" id="asubmit" type="submit">Create account</button>
+    </form>
+    <p class="note">Accounts and planners are stored locally in your browser on this device.</p>
+  </div>
+</main>
+
+<div id="app" hidden>
+  <header class="nav">
+    <div class="navin">
+      <div class="logo"><div class="mark" aria-hidden="true">S</div><strong>Semester Planner</strong></div>
+      <nav class="links" aria-label="Sections">
+        <a href="#sec-dash">Dashboard</a><a href="#sec-tasks">Tasks</a><a href="#sec-today">Today</a><a href="#sec-week">Week</a><a href="#sec-progress">Progress</a><a href="#sec-notes">Notes</a><a href="#sec-profile">Profile</a>
+      </nav>
+      <input id="search" type="search" placeholder="Search tasks or subjects" aria-label="Search tasks">
+      <select id="accent" aria-label="Subject colour theme"></select>
+      <button class="icon-btn" id="theme" type="button" aria-label="Switch colour theme">Dark mode</button>
+      <button class="icon-btn" type="button" data-out>Log out</button>
+    </div>
+  </header>
+  <div class="wrap">
+  <section class="hero" id="sec-dash" aria-label="Overview">
+    <div class="sub" id="today"></div>
+    <h2 id="greet">Plan the week, then work the plan.</h2>
+    <p id="nextline">Add your first assignment to get started.</p>
+    <div class="stats">
+      <div class="stat"><b id="s-open">0</b><span>Tasks to finish</span></div>
+      <div class="stat"><b id="s-done">0%</b><span>Completed</span></div>
+      <div class="stat"><b id="s-focus">0m</b><span>Focused today</span></div>
+      <div class="stat"><b id="s-due">0</b><span>Due in 7 days</span></div>
+    </div>
+  </section>
+
+  <div class="grid">
+    <section class="card" id="sec-tasks" aria-labelledby="tt">
+      <div class="card-head"><h2 id="tt">Assignments and exams</h2>
+        <div class="tabs" role="group" aria-label="Filter tasks">
+          <button class="tab" data-f="all" aria-pressed="true">All</button>
+          <button class="tab" data-f="open" aria-pressed="false">To do</button>
+          <button class="tab" data-f="done" aria-pressed="false">Done</button>
+        </div></div>
+      <form class="row" id="taskform">
+        <input id="tname" placeholder="What needs doing?" aria-label="Task name" required maxlength="80">
+        <select id="tsubj" aria-label="Subject"></select>
+        <input id="tdue" type="date" aria-label="Due date" required>
+        <select id="tpri" aria-label="Priority"><option value="high">High</option><option value="medium" selected>Medium</option><option value="low">Low</option></select>
+        <button class="btn" type="submit">Add task</button>
+      </form>
+      <ul id="tasks"></ul>
+    </section>
+
+    <aside>
+      <section class="card" aria-labelledby="ft">
+        <div class="card-head"><h2 id="ft">Focus timer</h2>
+          <div class="tabs" role="group" aria-label="Timer mode">
+            <button class="tab" data-m="25" aria-pressed="true">Focus</button>
+            <button class="tab" data-m="5" aria-pressed="false">Break</button>
+          </div></div>
+        <div class="timer">
+          <div class="ring"><svg width="200" height="200" viewBox="0 0 200 200" aria-hidden="true">
+            <circle cx="100" cy="100" r="88" fill="none" stroke="var(--line)" stroke-width="14"/>
+            <circle id="arc" cx="100" cy="100" r="88" fill="none" stroke="var(--brand)" stroke-width="14" stroke-linecap="round" stroke-dasharray="552.9" stroke-dashoffset="0"/></svg>
+            <div class="time" id="clock" role="timer" aria-live="off">25:00</div></div>
+          <select id="fsubj" aria-label="Subject for this session"></select>
+          <div class="ctrl"><button class="btn" id="start" type="button">Start</button><button class="btn ghost" id="reset" type="button">Reset</button></div>
+        </div>
+      </section>
+      <section class="card" id="sec-today" style="margin-top:20px" aria-labelledby="tst">
+        <div class="card-head"><h2 id="tst">Today's schedule</h2></div>
+        <ul id="todaylist"></ul>
+      </section>
+    </aside>
+  </div>
+
+  <section class="card week" id="sec-week" aria-labelledby="wt">
+    <div class="card-head"><h2 id="wt">This week</h2><span class="sub">Block out classes and study sessions</span></div>
+    <form class="blockform" id="blockform">
+      <select id="bday" aria-label="Day"></select>
+      <input id="bstart" type="time" value="09:00" aria-label="Start time" required>
+      <input id="bend" type="time" value="10:30" aria-label="End time" required>
+      <select id="bsubj" aria-label="Subject"></select>
+      <input id="blabel" placeholder="Lecture, lab, revision" aria-label="Label" maxlength="30">
+      <button class="btn" type="submit">Add block</button>
+    </form>
+    <div class="days" id="days"></div>
+  </section>
+
+  <div class="grid3">
+    <section class="card" id="sec-progress" aria-labelledby="pt">
+      <div class="card-head"><h2 id="pt">Progress</h2><span class="sub" id="pall"></span></div>
+      <div class="bar big"><i id="pbar" style="width:0"></i></div>
+      <p class="sub" style="margin:14px 0 4px">Tasks completed by subject</p>
+      <ul class="subj" id="pubj"></ul>
+      <p class="sub" style="margin:18px 0 0">Focus hours by subject</p>
+      <ul class="subj" id="subjects"></ul>
+    </section>
+    <section class="card" id="sec-notes" aria-labelledby="nt">
+      <div class="card-head"><h2 id="nt">Notes</h2><span class="sub" id="nsave">Saved on this device</span></div>
+      <textarea id="notes" placeholder="Formulas, reading lists, reminders" aria-label="Notes"></textarea>
+    </section>
+    <section class="card" id="sec-profile" aria-labelledby="prt">
+      <div class="card-head"><h2 id="prt">Profile</h2></div>
+      <div class="profile"><div class="avatar" id="avatar" aria-hidden="true">?</div><div><strong id="pname"></strong><div class="sub" id="pemail"></div></div></div>
+      <form id="pform" class="pform"><label class="sub" for="pnamef">Display name</label><input id="pnamef" maxlength="40" required><button class="btn ghost" type="submit">Save name</button></form>
+      <p class="sub" id="pinfo"></p>
+    </section>
+  </div>
+  </div>
+  <footer class="foot"><span>Semester Planner</span><span>Your data stays in this browser. Clearing site data removes it.</span></footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="script (2).js"></script>
+</body>
+</html>
